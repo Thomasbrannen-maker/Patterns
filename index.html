@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crochet Pattern Generator</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;ackground:#f5f3fa;
+text-align:center;
+}
+
+header{
+background:#9b7fd1;
+color:white;
+padding:15px;
+}
+
+nav{
+margin-top:10px;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:8px;ackground:#6d4bc3;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#5337a6;
+}
+
+input, select{
+padding:10px;
+margin:5px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.container{
+padding:20px;
+}
+
+#patternBox{ackground:white;
+padding:20px;
+border-radius:12px;
+max-width:600px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🧶 Crochet Pattern Generator</h1>
+
+<nav>
+<button onclick="goHome()">🏠 Home</button>
+<button onclick="goBack()">⬅ Back</button>
+</nav>
+
+</header>
+
+<div class="container">
+
+<input id="searchItem" placeholder="What do you want to crochet?">
+
+<br>
+
+<select id="patternType">
+<option value="linear">Linear Pattern</option>
+<option value="amigurumi">Amigurumi</option>
+</select>
+
+<select id="difficulty">
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+</select>
+
+<br><br>
+
+<button onclick="generatePattern()">Generate Pattern</button>
+
+<br><br>
+
+<div id="patternBox">
+
+<h2>Your Pattern</h2>
+
+<p id="patternText">
+Type something and generate a pattern!
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function goHome(){
+document.getElementById("patternText").innerHTML =
+"Welcome! Type something you want to crochet and generate a pattern.";
+}
+
+function goBack(){
+history.back();
+}
+
+function generatePattern(){
+
+let item =
+document.getElementById("searchItem").value;
+
+let type =
+document.getElementById("patternType").value;
+
+let difficulty =
+document.getElementById("difficulty").value;
+
+let pattern="";
+
+if(item==""){pattern="Please type what you want to crochet!";}
+else{
+if(type=="linear"){
+if(difficulty=="beginner"){
+pattern = `
+Beginner ${item} (Linear Pattern)
+
+Row 1: Chain 20  
+Row 2: Single Crochet across  
+Row 3: Chain 1, turn, SC across  
+Repeat until desired size.
+`;
+}
+if(difficulty=="intermediate"){
+pattern = `
+Intermediate ${item} (Linear Pattern)
+
+Row 1: Chain 30  
+Row 2: Half Double Crochet across  
+Row 3: Chain 2, turn, HDC across  
+Row 4: Add texture stitch pattern  
+Repeat rows 3–4.
+`;
+}
+if(difficulty=="advanced"){
+pattern = `
+Advanced ${item} (Linear Pattern)
+
+Row 1: Chain 40  
+Row 2: Double Crochet across  
+Row 3: Front post DC pattern  
+Row 4: Back post DC pattern  
+Row 5+: Repeat textured stitch design.
+`;
+}
+}
+if(type=="amigurumi"){
+if(difficulty=="beginner"){
+pattern = `
+Beginner Amigurumi ${item}
+
+Round 1: Magic ring, 6 SC  
+Round 2: Increase each stitch (12)  
+Round 3-6: SC around  
+Stuff lightly and close.
+`;
+}
+if(difficulty=="intermediate"){
+pattern = `
+Intermediate Amigurumi ${item}
+
+Round 1: Magic ring, 6 SC  
+Round 2: INC around (12)  
+Round 3: SC, INC repeat  
+Round 4-10: SC around  
+Add stuffing and shape.
+`;
+}
+if(difficulty=="advanced"){
+pattern = `
+Advanced Amigurumi ${item}
+
+Round 1: Magic ring, 6 SC  
+Round 2: INC (12)  
+Round 3: SC, INC repeat  
+Round 4-12: SC around shaping body  
+Round 13+: Add limbs, details, embroidery.
+`;
+}
+}
+}
+document.getElementById("patternText").innerText = pattern;
+}
+
+</script>
+
+</body>
+</html>
